@@ -86,7 +86,7 @@ class Me(BaseModel):
     student_id: int | None
 
 
-def create_app(group: Group) -> FastAPI:
+def create_app(group: Group) -> FastAPI:  # noqa: C901  # базова лінія успадкованого коду (складність 33)
     app = FastAPI(
         title="Система управління студентами",
         version="0.11.0",
@@ -99,7 +99,7 @@ def create_app(group: Group) -> FastAPI:
         """Випадкова затримка відповідей API до PORTAL_MAX_DELAY секунд."""
         delay = float(os.environ.get("PORTAL_MAX_DELAY", "0"))
         if delay and request.url.path.startswith("/api/"):
-            await asyncio.sleep(random.uniform(0, delay))
+            await asyncio.sleep(random.uniform(0, delay))  # noqa: S311  # симуляція затримки мережі, не криптографія
         return await call_next(request)
 
     @app.get("/", include_in_schema=False)

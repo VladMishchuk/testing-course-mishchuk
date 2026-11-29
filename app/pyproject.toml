@@ -46,6 +46,13 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "N", "UP", "B", "SIM"]
+extend-select = ["C90", "S"]  # складність і безпека
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert є стандартом у тестах pytest
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -27,7 +27,7 @@ def print_students(students: Iterable[Student]) -> None:
         print(f"{s.id:>3}  {s.full_name:<30}{format_average(s.average()):>6}")
 
 
-def run(group: Group) -> None:
+def run(group: Group) -> None:  # noqa: C901  # базова лінія успадкованого коду (складність 13)
     while True:
         print(MENU)
         choice = input("> ").strip()
