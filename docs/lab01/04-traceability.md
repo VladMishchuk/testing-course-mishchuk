@@ -15,7 +15,7 @@
 | **Р-05** *(переведення в ECTS)* | РП-00 | ЯВ-01 | **US-1:** «ECTS grade is derived from the total score» | ЛР 3, ЛР 5 (`test_lab03_cases.py`), ЛР 6 (`test_mutants.py`, `test_properties.py`) |
 | **Р-06** *(перегляд власних оцінок)* | — | ЯВ-02, ЯВ-06 | **US-3:** «Student views their own grades and ECTS equivalents», «Student with no grades yet sees an empty state message» | ЛР 7 (`test_grades_api.py`), ЛР 8 (`test_ui.py`) |
 | **Р-07** *(оцінки інших студентів — конфлікт із Р-12)* | РП-01 | ЯВ-02 | **US-3:** «Student cannot view another student's grades» *(за виправленим правилом захисту персональних даних)* | ЛР 7 (`test_access.py`), ЛР 10 (`test_security.py`) |
-| **Р-08** *(строк зміни оцінки)* | РП-02 | — | — *(заплановано до покриття в ЛР 3)* | ЛР 3 (`01-ep-bva.md`), ЛР 5 (`test_lab03_cases.py`), ЛР 6 (`test_mutants.py`) |
+| **Р-08** *(строк зміни оцінки — уточнено в ЛР 3)* | РП-02, РП-03 | ЯВ-01 | — *(уточнено за відповіддю замовника)* | ЛР 3 (`01-ep-bva.md`: `ТВ-EP-01…ТВ-EP-09`, `ТВ-BVA-01…ТВ-BVA-09`), ЛР 5 (`test_lab03_cases.py`), ЛР 6 (`test_mutants.py`) |
 | **Р-09** *(зручність / доступність)* | РП-09 | ЯВ-06 | — *(нефункціональна вимога)* | ЛР 10 (`test_accessibility.py`) |
 | **Р-10** *(доступність 24/7 → SLA)* | — | ЯВ-00, ЯВ-04 | — *(нефункціональна вимога)* | Моніторинг доступності та тест відновлення після збою |
 | **Р-11** *(відомість PDF/XLSX)* | РП-06 | ЯВ-04 | — *(не входить до US-1…US-3)* | ЛР 4 (`02-session-1.md`), ЛР 10 (`test_security.py`) |
@@ -24,6 +24,8 @@
 | **Р-14** *(до 5000 студентів)* | РП-07 | ЯВ-05 | — *(нефункціональна вимога)* | ЛР 10 (`perf/load.js` на `stream.json`) |
 | **Р-15** *(корпоративна пошта)* | РП-08 | ЯВ-02 | **US-2:** «Creating a student with a non-corporate email is rejected» | ЛР 7 (`test_students_api.py`), ЛР 8 (`test_ui.py`) |
 | **Р-16** *(блокування після 3 спроб)* | РП-08 | ЯВ-02 | — *(заплановано до покриття в ЛР 3)* | ЛР 3 (`03-state-transitions.md`), ЛР 8 (`test_ui.py`) |
+| **Р-17** *(академічна стипендія)* | РП-10 | ЯВ-01 | — *(додано у версії `app-lab03`)* | ЛР 3 (`02-decision-table.md`: `ТВ-DT-01…ТВ-DT-18`), ЛР 5 (`test_lab03_cases.py`) |
+| **Р-18** *(статус студента)* | РП-11 | ЯВ-01, ЯВ-04 | — *(додано у версії `app-lab03`)* | ЛР 3 (`03-state-transitions.md`: `ТВ-ST-01…ТВ-ST-20`), ЛР 5 (`test_lab03_cases.py`) |
 
 ---
 
