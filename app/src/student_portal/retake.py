@@ -3,8 +3,14 @@
 from collections.abc import Iterable
 from datetime import date, timedelta
 
+from student_portal.exceptions import PortalError
+
 MIN_RETAKE_DAYS = 7
 WEEKEND_START = 5  # субота
+
+
+class NoRetakeDateError(PortalError):
+    """До кінця семестру немає робочого дня для перескладання."""
 
 
 def retake_date(
@@ -17,4 +23,6 @@ def retake_date(
     candidate = exam_date + timedelta(days=MIN_RETAKE_DAYS)
     while candidate.weekday() >= WEEKEND_START or candidate in holiday_set:
         candidate += timedelta(days=1)
+    if candidate > semester_end:
+        raise NoRetakeDateError("немає вільної дати для перескладання")
     return candidate
