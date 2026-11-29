@@ -15,4 +15,11 @@
 
 | Цикл | Поведінка | Червоний: коміт і причина падіння | Зелений: коміт і прийом | Рефакторинг |
 |---|---|---|---|---|
-*(таблиця заповнюється під час виконання циклів)*
+| 1 | Іспит у понеділок → понеділок через тиждень | `7e8c8db`, `ModuleNotFoundError: No module named 'student_portal.retake'` | `9ee69c5`, підробити: `return date(2026, 11, 9)` | - |
+| 2 | Іспит у середу → середа через тиждень | `0cb7585`, `AssertionError: assert date(2026, 11, 9) == date(2026, 11, 11)` | `3950fcd`, тріангуляція: `exam_date + timedelta(days=7)` | - |
+| 3 | Іспит у суботу чи неділю → найближчий понеділок | `944be7b`, `AssertionError: date(2026, 11, 14) != date(2026, 11, 16)` | `beca992`, цикл `while candidate.weekday() >= 5` | - |
+| 4 | Свято на перенесену дату і кілька свят поспіль (через вихідні) | `fa948a7`, `AssertionError: повертає святковий день 2026-11-09 / 2026-11-13` | `120c04d`, перевірка `candidate in holiday_set` у циклі | `fc0253e`, винесено константи `MIN_RETAKE_DAYS` і `WEEKEND_START` |
+| 5 | Перенесена дата після `semester_end` → `NoRetakeDateError` | `670a180`, `ImportError: cannot import name 'NoRetakeDateError'` | `17661c5`, клас `NoRetakeDateError` і перевірка `candidate > semester_end` | - |
+| 6 | Межа `semester_end` включно, зсув через вихідні за межі та дата в повідомленні | `bb78064`, `AssertionError: '15.11.2026' not in str(exc_info.value)` | `2c6d8c4`, форматування `{semester_end:%d.%m.%Y}` у повідомленні | - |
+
+**Покриття розгалужень `retake.py`:** `14 Stmts`, `0 Miss`, `4 Branch`, `0 BrPart` — **100 %**.
