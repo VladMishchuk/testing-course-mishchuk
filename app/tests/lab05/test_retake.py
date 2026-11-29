@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from student_portal.retake import retake_date
+from student_portal.retake import NoRetakeDateError, retake_date
 
 
 def test_weekday_exam_returns_date_in_seven_days():
@@ -45,3 +45,8 @@ def test_weekend_retake_shifts_to_monday(exam_date):
 )
 def test_holidays_and_consecutive_holidays_skipped(exam_date, holidays, expected):
     assert retake_date(exam_date, date(2026, 12, 20), holidays=holidays) == expected
+
+
+def test_raises_when_retake_exceeds_semester_end():
+    with pytest.raises(NoRetakeDateError):
+        retake_date(date(2026, 11, 9), date(2026, 11, 15))
