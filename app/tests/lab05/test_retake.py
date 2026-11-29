@@ -24,3 +24,24 @@ def test_another_weekday_exam_triangulates_offset():
 )
 def test_weekend_retake_shifts_to_monday(exam_date):
     assert retake_date(exam_date, date(2026, 12, 20)) == date(2026, 11, 16)
+
+
+@pytest.mark.parametrize(
+    ("exam_date", "holidays", "expected"),
+    [
+        pytest.param(
+            date(2026, 11, 2),
+            [date(2026, 11, 9)],
+            date(2026, 11, 10),
+            id="single-holiday",
+        ),
+        pytest.param(
+            date(2026, 11, 6),
+            [date(2026, 11, 13), date(2026, 11, 16)],
+            date(2026, 11, 17),
+            id="holiday-weekend-holiday",
+        ),
+    ],
+)
+def test_holidays_and_consecutive_holidays_skipped(exam_date, holidays, expected):
+    assert retake_date(exam_date, date(2026, 12, 20), holidays=holidays) == expected
