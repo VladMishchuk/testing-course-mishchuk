@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+mutants/
+.hypothesis/
+.coverage
+htmlcov/
+.schemathesis/
+test-results/
