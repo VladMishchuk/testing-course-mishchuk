@@ -2,6 +2,8 @@
 
 from datetime import date
 
+import pytest
+
 from student_portal.retake import retake_date
 
 
@@ -11,3 +13,14 @@ def test_weekday_exam_returns_date_in_seven_days():
 
 def test_another_weekday_exam_triangulates_offset():
     assert retake_date(date(2026, 11, 4), date(2026, 12, 20)) == date(2026, 11, 11)
+
+
+@pytest.mark.parametrize(
+    "exam_date",
+    [
+        pytest.param(date(2026, 11, 7), id="saturday"),
+        pytest.param(date(2026, 11, 8), id="sunday"),
+    ],
+)
+def test_weekend_retake_shifts_to_monday(exam_date):
+    assert retake_date(exam_date, date(2026, 12, 20)) == date(2026, 11, 16)
