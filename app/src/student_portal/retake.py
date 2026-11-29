@@ -24,5 +24,7 @@ def retake_date(
     while candidate.weekday() >= WEEKEND_START or candidate in holiday_set:
         candidate += timedelta(days=1)
     if candidate > semester_end:
-        raise NoRetakeDateError("немає вільної дати для перескладання")
+        raise NoRetakeDateError(
+            f"немає вільної дати для перескладання до {semester_end:%d.%m.%Y}"
+        )
     return candidate
