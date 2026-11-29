@@ -1,0 +1,12 @@
+rules:
+  - id: shell-command-from-fstring
+    mode: search
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Виклик subprocess.$FUNC з shell=True та f-рядком створює ризик ін'єкції
+      команд оболонки (CWE-78). Передавайте список аргументів без shell=True.
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$FUNC(f"...", ..., shell=True, ...)
+          - pattern: subprocess.$FUNC(..., args=f"...", ..., shell=True, ...)
