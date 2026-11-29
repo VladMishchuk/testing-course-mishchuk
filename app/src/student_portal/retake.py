@@ -10,4 +10,7 @@ def retake_date(
     holidays: Iterable[date] = (),
 ) -> date:
     """Обчислює дату перескладання за правилами Р-21."""
-    return exam_date + timedelta(days=7)
+    candidate = exam_date + timedelta(days=7)
+    while candidate.weekday() >= 5:
+        candidate += timedelta(days=1)
+    return candidate
