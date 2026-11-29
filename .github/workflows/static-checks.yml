@@ -15,7 +15,23 @@ jobs:
       - run: pip install uv
       - run: uv run --project app ruff check --output-format=github app
       - run: uv run --project app ruff format --check app
-      - run: uv run --project app pytest app
+
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --locked
+      - run: uv run pytest --cov --cov-report=term-missing --cov-report=html -rxX
+      - run: uv run coverage report --include="*/retake.py" --fail-under=100
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage-html
+          path: app/htmlcov/
 
   sast:
     runs-on: ubuntu-latest
