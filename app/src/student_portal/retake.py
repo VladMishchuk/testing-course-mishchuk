@@ -1,7 +1,7 @@
 """Дата перескладання (вимога Р-21)."""
 
 from collections.abc import Iterable
-from datetime import date
+from datetime import date, timedelta
 
 
 def retake_date(
@@ -10,4 +10,4 @@ def retake_date(
     holidays: Iterable[date] = (),
 ) -> date:
     """Обчислює дату перескладання за правилами Р-21."""
-    return date(2026, 11, 9)
+    return exam_date + timedelta(days=7)
