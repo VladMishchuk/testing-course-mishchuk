@@ -56,6 +56,10 @@ max-complexity = 10
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integration: потребує Docker (Testcontainers)",
+    "e2e: потребує браузера (Playwright)",
+]
 
 [tool.coverage.run]
 branch = true
