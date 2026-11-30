@@ -73,9 +73,9 @@ def format_report(report: CourseReport) -> str:
 
 
 def report_summary_line(report: CourseReport) -> str:
-    """Короткий однорядковий підсумок звіту."""
+    """РљРѕСЂРѕС‚РєРёР№ РѕРґРЅРѕСЂСЏРґРєРѕРІРёР№ РїС–РґСЃСѓРјРѕРє Р·РІС–С‚Сѓ."""
     if not report.graded:
-        return f"{report.course}: немає оцінок"
+        return f"{report.course}: РЅРµРјР°С” РѕС†С–РЅРѕРє"
     if report.pass_rate is None:
         return f"{report.course}: {report.graded}"
-    return f"{report.course}: {report.graded} оцінок, склали {report.pass_rate} %"
+    return f"{report.course}: {report.graded} РѕС†С–РЅРѕРє, СЃРєР»Р°Р»Рё {report.pass_rate} %"
