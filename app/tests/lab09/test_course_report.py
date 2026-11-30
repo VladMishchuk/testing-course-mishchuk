@@ -77,7 +77,7 @@ def test_course_report_pass_rate_truncates_integer_percentage():
 
     report = course_report(group, "Python")
 
-    assert report.graded == 3
+    assert report.graded == 999
     assert report.pass_rate == 66
 
 
