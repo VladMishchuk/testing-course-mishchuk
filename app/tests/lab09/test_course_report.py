@@ -15,6 +15,7 @@ from student_portal.group import Group
 from student_portal.people import Student
 
 
+@pytest.mark.intgration
 def test_final_grade_none_when_no_grades_for_course():
     student = Student(1, "Олена", "Коваль", [Grade("Алгебра", 90, date(2026, 10, 1))])
 
