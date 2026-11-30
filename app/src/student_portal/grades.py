@@ -1,3 +1,4 @@
+import os
 """Оцінки та шкала ECTS."""
 
 from dataclasses import dataclass, field
