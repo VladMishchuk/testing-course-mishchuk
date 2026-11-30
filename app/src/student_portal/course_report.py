@@ -70,3 +70,12 @@ def format_report(report: CourseReport) -> str:
     )
     lines.append(f"Р‘РѕСЂР¶РЅРёРєРё: {', '.join(report.debtors) or 'РЅРµРјР°С”'}")
     return "\n".join(lines)
+
+
+def report_summary_line(report: CourseReport) -> str:
+    """Короткий однорядковий підсумок звіту."""
+    if not report.graded:
+        return f"{report.course}: немає оцінок"
+    if report.pass_rate is None:
+        return f"{report.course}: {report.graded}"
+    return f"{report.course}: {report.graded} оцінок, склали {report.pass_rate} %"
