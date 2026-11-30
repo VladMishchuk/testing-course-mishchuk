@@ -9,6 +9,8 @@ from .pages.login_page import LoginPage
 from .pages.student_card import StudentCard
 from .pages.students_page import StudentsPage
 
+pytestmark = pytest.mark.e2e
+
 
 def _total_count(students: StudentsPage) -> int:
     text = students.total.text_content() or ""
