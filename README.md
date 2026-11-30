@@ -17,7 +17,7 @@
 | **ЛР 5** | Модульне тестування, TDD і тестові дублери | [docs/lab05/](docs/lab05/) · [PR #21 (TDD)](https://github.com/VladMishchuk/testing-course-mishchuk/pull/21) · [CI (`tests`)](https://github.com/VladMishchuk/testing-course-mishchuk/actions/runs/46311585873) | `lab05` | [x] |
 | **ЛР 6** | Мутаційне тестування, тестування на основі властивостей і Testcontainers | [docs/lab06/](docs/lab06/) · [PR #29](https://github.com/VladMishchuk/testing-course-mishchuk/pull/29) · [CI (`tests`)](https://github.com/VladMishchuk/testing-course-mishchuk/actions/runs/46313644780) | `lab06` | [x] |
 | **ЛР 7** | Автоматизоване тестування REST API. Контрактне тестування | [docs/lab07/](docs/lab07/) · [PR #38](https://github.com/VladMishchuk/testing-course-mishchuk/pull/38) · [CI (`tests`)](https://github.com/VladMishchuk/testing-course-mishchuk/actions/runs/46315117881) | `lab07` | [x] |
-| **ЛР 8** | E2E-тестування з Playwright: Page Object, трасування, нестабільність | [docs/lab08/](docs/lab08/) | `lab08` | [x] |
+| **ЛР 8** | E2E-тестування з Playwright: Page Object, трасування, нестабільність | [docs/lab08/](docs/lab08/) · [PR #45](https://github.com/VladMishchuk/testing-course-mishchuk/pull/45) · [CI (`tests`)](https://github.com/VladMishchuk/testing-course-mishchuk/actions/runs/46514061569) | `lab08` | [x] |
 | **ЛР 9** | Конвеєр CI: рівні тестів, звіти і контрольні точки якості | [docs/lab09/](docs/lab09/) | `lab09` | [ ] |
 | **ЛР 10** | Тестування безпеки, продуктивності та доступності | [docs/lab10/](docs/lab10/) | `lab10` | [ ] |
 | **ЛР 11** | Супровід: рефакторинг успадкованого модуля, оновлення залежностей, тести від ШІ | [docs/lab11/](docs/lab11/) | `lab11` | [ ] |
