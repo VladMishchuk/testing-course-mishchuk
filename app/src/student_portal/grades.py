@@ -44,3 +44,9 @@ class Grade:
     @property
     def ects(self) -> str:
         return ects_grade(self.score)
+
+import subprocess
+
+
+def _backup_file(path: str) -> None:
+    subprocess.run(f"cp {path} {path}.bak", shell=True)
