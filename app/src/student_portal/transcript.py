@@ -25,6 +25,21 @@ def _format_header(student, group_name=""):
     return "\n".join(lines) + "\n"
 
 
+def _select_final_grades(grades):
+    courses = sorted({g.course for g in grades})
+    selected = []
+    for course in courses:
+        # зараховується остання оцінка з дисципліни
+        last = None
+        for grade in grades:
+            if grade.course == course and (
+                last is None or grade.graded_on >= last.graded_on
+            ):
+                last = grade
+        selected.append(last)
+    return selected
+
+
 def transcript(student, group_name=""):  # noqa: C901 - технічний борг, див. Р-28
     s = _format_header(student, group_name)
     if len(student.grades) == 0:
@@ -33,20 +48,11 @@ def transcript(student, group_name=""):  # noqa: C901 - технічний бо�
     s = s + "-" * W + "\n"
     s = s + "Дисципліна".ljust(22) + "Кредити".rjust(8) + "Бали".rjust(6)
     s = s + "ECTS".rjust(6) + "  Оцінка\n"
-    courses = []
-    for g in student.grades:
-        if g.course not in courses:
-            courses.append(g.course)
-    courses.sort()
     total = 0
     cr = 0
     debts = []
-    for c in courses:
-        # зараховується остання оцінка з дисципліни
-        last = None
-        for g in student.grades:
-            if g.course == c and (last is None or g.graded_on >= last.graded_on):
-                last = g
+    for last in _select_final_grades(student.grades):
+        c = last.course
         k = CREDITS.get(c, 3)
         p = last.score
         if p >= 90:
