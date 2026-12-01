@@ -10,18 +10,23 @@ CREDITS = {"Python": 5, "Бази даних": 4, "Алгоритми": 5, "Ве
 W = 50
 
 
-def transcript(student, group_name=""):  # noqa: C901 - технічний борг, див. Р-28
-    s = ""
-    s = s + "АКАДЕМІЧНА ДОВІДКА\n"
-    s = s + "Студент: " + student.last_name + " " + student.first_name
-    s = s + " (id " + str(student.id) + ")"
+def _format_header(student, group_name=""):
+    lines = ["АКАДЕМІЧНА ДОВІДКА"]
+    student_line = (
+        f"Студент: {student.last_name} {student.first_name} (id {student.id})"
+    )
     if group_name != "":
-        s = s + ", група " + group_name
-    s = s + "\n"
-    f = "контракт"
-    if student.funding == Funding.BUDGET:
-        f = "державне замовлення"
-    s = s + "Форма навчання: " + f + "\n"
+        student_line += f", група {group_name}"
+    lines.append(student_line)
+    funding_label = (
+        "державне замовлення" if student.funding == Funding.BUDGET else "контракт"
+    )
+    lines.append(f"Форма навчання: {funding_label}")
+    return "\n".join(lines) + "\n"
+
+
+def transcript(student, group_name=""):  # noqa: C901 - технічний борг, див. Р-28
+    s = _format_header(student, group_name)
     if len(student.grades) == 0:
         s = s + "Оцінок немає\n"
         return s
