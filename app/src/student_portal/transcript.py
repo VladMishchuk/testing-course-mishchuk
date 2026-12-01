@@ -9,28 +9,14 @@ DEFAULT_CREDITS = 3
 TABLE_WIDTH = 50
 SEPARATOR = "-" * TABLE_WIDTH
 
-ECTS_THRESHOLDS = (
-    (90, "A"),
-    (82, "B"),
-    (75, "C"),
-    (67, "D"),
-    (60, "E"),
-    (35, "FX"),
-    (0, "F"),
-)
-NATIONAL_THRESHOLDS = (
-    (90, "відмінно"),
-    (74, "добре"),
-    (60, "задовільно"),
-    (0, "незадовільно"),
-)
-
-
-def _lookup_scale(score: int, thresholds: tuple[tuple[int, str], ...]) -> str:
-    for minimum, label in thresholds:
-        if score >= minimum:
-            return label
-    return thresholds[-1][1]
+NATIONAL_BY_ECTS = {
+    "A": "відмінно",
+    "B": "добре",
+    "C": "добре",
+    "D": "задовільно",
+    "E": "задовільно",
+    "Fx": "незадовільно",
+}
 
 
 def _format_header(student: Student, group_name: str = "") -> list[str]:
@@ -101,8 +87,8 @@ def transcript(student: Student, group_name: str = "") -> str:
         course = grade.course
         credits = CREDITS.get(course, DEFAULT_CREDITS)
         score = grade.score
-        ects = _lookup_scale(score, ECTS_THRESHOLDS)
-        national = _lookup_scale(score, NATIONAL_THRESHOLDS)
+        ects = grade.ects
+        national = NATIONAL_BY_ECTS[ects]
         if national == "незадовільно":
             debts.append(course)
         total_points += score * credits
