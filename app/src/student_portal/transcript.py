@@ -64,6 +64,21 @@ def _select_final_grades(grades):
     return selected
 
 
+def _format_course_row(course, credits, score, ects, national):
+    return f"{course:<22}{credits:>8}{score:>6}{ects:>6}  {national}"
+
+
+def _format_summary(total_points, total_credits, debts):
+    avg = int(total_points / total_credits * 10 + 0.5) / 10
+    avg_text = str(avg).replace(".", ",")
+    debts_line = f"Борги: {', '.join(debts)}" if debts else "Боргів немає"
+    return (
+        f"Усього кредитів: {total_credits}\n"
+        f"Середній бал (зважений за кредитами): {avg_text}\n"
+        f"{debts_line}\n"
+    )
+
+
 def transcript(student, group_name=""):  # noqa: C901 - технічний борг, див. Р-28
     s = _format_header(student, group_name)
     if len(student.grades) == 0:
@@ -85,15 +100,7 @@ def transcript(student, group_name=""):  # noqa: C901 - технічний бо�
             debts.append(c)
         total = total + p * k
         cr = cr + k
-        s = s + c.ljust(22) + str(k).rjust(8) + str(p).rjust(6) + e.rjust(6)
-        s = s + "  " + n + "\n"
+        s = s + _format_course_row(c, k, p, e, n) + "\n"
     s = s + "-" * W + "\n"
-    s = s + "Усього кредитів: " + str(cr) + "\n"
-    avg = int(total / cr * 10 + 0.5) / 10
-    s = s + "Середній бал (зважений за кредитами): " + str(avg).replace(".", ",")
-    s = s + "\n"
-    if len(debts) > 0:
-        s = s + "Борги: " + ", ".join(debts) + "\n"
-    else:
-        s = s + "Боргів немає\n"
+    s = s + _format_summary(total, cr, debts)
     return s
