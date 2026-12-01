@@ -10,6 +10,30 @@ CREDITS = {"Python": 5, "Бази даних": 4, "Алгоритми": 5, "Ве
 W = 50
 
 
+ECTS_THRESHOLDS = (
+    (90, "A"),
+    (82, "B"),
+    (75, "C"),
+    (67, "D"),
+    (60, "E"),
+    (35, "FX"),
+    (0, "F"),
+)
+NATIONAL_THRESHOLDS = (
+    (90, "відмінно"),
+    (74, "добре"),
+    (60, "задовільно"),
+    (0, "незадовільно"),
+)
+
+
+def _lookup_scale(score, thresholds):
+    for minimum, label in thresholds:
+        if score >= minimum:
+            return label
+    return thresholds[-1][1]
+
+
 def _format_header(student, group_name=""):
     lines = ["АКАДЕМІЧНА ДОВІДКА"]
     student_line = (
@@ -55,28 +79,9 @@ def transcript(student, group_name=""):  # noqa: C901 - технічний бо�
         c = last.course
         k = CREDITS.get(c, 3)
         p = last.score
-        if p >= 90:
-            e = "A"
-        elif p >= 82:
-            e = "B"
-        elif p >= 75:
-            e = "C"
-        elif p >= 67:
-            e = "D"
-        elif p >= 60:
-            e = "E"
-        elif p >= 35:
-            e = "FX"
-        else:
-            e = "F"
-        if p >= 90:
-            n = "відмінно"
-        elif p >= 74:
-            n = "добре"
-        elif p >= 60:
-            n = "задовільно"
-        else:
-            n = "незадовільно"
+        e = _lookup_scale(p, ECTS_THRESHOLDS)
+        n = _lookup_scale(p, NATIONAL_THRESHOLDS)
+        if n == "незадовільно":
             debts.append(c)
         total = total + p * k
         cr = cr + k
